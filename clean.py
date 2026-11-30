@@ -51,3 +51,23 @@ df["revenue"] = (df["unit_price"] * df["quantity_sold"]).round(2)
 
 print("\n--- Updated Data Types ---")
 print(df.dtypes)
+
+#Exercise 5
+print("\n--- Exercise 5: Duplicates ---")
+print(df.duplicated().sum())
+
+if df.duplicated().sum() > 0:
+    df = df.drop_duplicates()
+
+print("--- Shape After Removing Duplicates ---")
+print(df.shape)
+
+#Exercise 6
+print("\n--- Exercise 6: Summary ---")
+print(df.describe())
+df = df[df["quantity_sold"] != 9999]
+
+print("\n--- Shape After Removing Placeholders ---")
+print(df.shape)
+
+#Exercise 7 
