@@ -71,3 +71,12 @@ print("\n--- Shape After Removing Placeholders ---")
 print(df.shape)
 
 #Exercise 7 
+df.to_csv("data/cleaned_sales.csv", index=False)
+
+reloaded_no_dates = pd.read_csv("data/cleaned_sales.csv")
+print("\n--- Exercise 7 ---")
+print(reloaded_no_dates.info())
+
+clean_sales_df = pd.read_csv("data/cleaned_sales.csv", parse_dates=["order_date"])
+print("\n--- Reloaded with Dates ---")
+print(clean_sales_df.info())
