@@ -11,3 +11,23 @@ print(df.isnull().sum())
 
 print("\n--- First 5 Rows ---")
 print(df.head())
+
+#Exercise 2: Standardize column names
+df.columns = df.columns.str.strip().str.lower().str.replace(" ", "_")
+print("\n--- Exercise 2: Standardized Column Names ---")
+print(df.columns.tolist())
+
+#Exercise 3: Handling Missing Values
+print("\n--- Exercise 3: Shape Before ---")
+print(df.shape)
+
+df = df.dropna(subset=["order_id", "order_date"])
+
+for col in df.select_dtypes(include="number").columns:
+    if df[col].isnull().sum() > 0:
+        df[col] = df[col].fillna(df[col].mean())
+
+print("--- Shape After ---")
+print(df.shape)
+print("\n--- Remaining Missing Values ---")
+print(df.isnull().sum())
