@@ -1,3 +1,7 @@
+#1. Flagging vs filling feels the most ambiguous because filling invents a value while flagging leaves the gap in place and forces everything down the road to handle it. On real sales data I would want to know why it is missing and not just ignore it.
+#2. If someone unfamiliar with the program reads the script and the comments just say drop missing rows or remove 9999 it wouldnt explain the logic behind it. Resising them to be more descriptive would be better. Untracked orders cant be tired to a transaction or a timeline whichh would affect revenue. 
+#3. The most suprising thing I saw was the negaitve prices and revenues, as well as outliers like quantity sold being at 9999. Before running describe() it looked like it was straightfoward but it showed a skwewed list of orders with some fillers or mistakes.
+
 import pandas as pd
 
 #Exercise 1: Inspect
